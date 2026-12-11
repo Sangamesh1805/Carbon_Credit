@@ -1,0 +1,74 @@
+# ============================================================
+# Carbon Credit Platform — Application Configuration
+# ============================================================
+# MySQL is the normal application runtime database.
+# Credentials are read from environment variables or .env file.
+# ============================================================
+
+spring:
+  application:
+    name: carbon-credit-platform
+
+  # ---- Datasource (MySQL — local development) ----
+  datasource:
+    url: ${DATABASE_URL:${env.DATABASE_URL:jdbc:mysql://localhost:3306/carbon_credit?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8}}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DATABASE_USERNAME:${env.DATABASE_USERNAME:root}}
+    password: ${DATABASE_PASSWORD:${env.DATABASE_PASSWORD:}}
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 10
+
+  # ---- JPA / Hibernate ----
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        globally_quoted_identifiers: true
+        dialect: org.hibernate.dialect.MySQLDialect
+        jdbc:
+          time_zone: UTC
+
+# ---- Server ----
+server:
+  port: 8080
+
+# ---- Application Custom Properties ----
+app:
+  jwt:
+    secret: ${JWT_SECRET:${env.JWT_SECRET:dev-jwt-secret-key-change-in-production-min-256-bits-long-string-here}}
+    expiration-ms: ${JWT_EXPIRATION_MS:${env.JWT_EXPIRATION_MS:86400000}}
+
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:${env.CORS_ALLOWED_ORIGINS:http://localhost:5173}}
+
+  blockchain:
+    rpc-url: ${BLOCKCHAIN_RPC_URL:${env.BLOCKCHAIN_RPC_URL:http://127.0.0.1:8545}}
+    chain-id: ${BLOCKCHAIN_CHAIN_ID:${env.BLOCKCHAIN_CHAIN_ID:31337}}
+    cct-contract-address: ${CCT_CONTRACT_ADDRESS:${env.CCT_CONTRACT_ADDRESS:0x0000000000000000000000000000000000000000}}
+    marketplace-contract-address: ${MARKETPLACE_CONTRACT_ADDRESS:${env.MARKETPLACE_CONTRACT_ADDRESS:0x0000000000000000000000000000000000000000}}
+    platform-private-key: ${PLATFORM_PRIVATE_KEY:${env.PLATFORM_PRIVATE_KEY:}}
+    recovery-interval-ms: ${BLOCKCHAIN_RECOVERY_INTERVAL_MS:60000}
+    poll-timeout-seconds: ${BLOCKCHAIN_POLL_TIMEOUT_SEC:10}
+
+  settlement:
+    mode: ${SETTLEMENT_MODE:${env.SETTLEMENT_MODE:NORMAL}}
+    demo-duration-minutes: ${SETTLEMENT_DEMO_DURATION_MINUTES:5}
+    no-data-policy: ${SETTLEMENT_NO_DATA_POLICY:REJECT}
+    scheduler:
+      enabled: ${SETTLEMENT_SCHEDULER_ENABLED:true}
+      cron: ${SETTLEMENT_SCHEDULER_CRON:0 5 0 1 * ?}
+
+  iot:
+    validation:
+      co2-min-ppm: ${CO2_MIN_PPM:300.0}
+      co2-max-ppm: ${CO2_MAX_PPM:10000.0}
+      max-co2-jump-ppm: ${MAX_CO2_JUMP_PPM:1000.0}
+      clock-skew-tolerance-seconds: ${CLOCK_SKEW_TOLERANCE_SEC:60}
+      max-age-seconds: ${MAX_READING_AGE_SEC:86400}
+      min-interval-seconds: ${MIN_INTERVAL_SEC:5}
+      max-interval-seconds: ${MAX_INTERVAL_SEC:300}

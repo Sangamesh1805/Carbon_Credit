@@ -1,0 +1,61 @@
+# ============================================================
+# Test Profile — H2 in-memory database for integration tests
+# ============================================================
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:carbon_credit_test;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        globally_quoted_identifiers: true
+        dialect: org.hibernate.dialect.H2Dialect
+        jdbc:
+          time_zone: UTC
+
+logging:
+  level:
+    org.hibernate.tool.schema: DEBUG
+
+  h2:
+    console:
+      enabled: false
+
+app:
+  jwt:
+    secret: test-jwt-secret-key-for-testing-only-min-256-bits-long-string-here-placeholder
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: http://localhost:5173
+  blockchain:
+    rpc-url: http://127.0.0.1:8545
+    chain-id: 31337
+    cct-contract-address: 0x0000000000000000000000000000000000000000
+    marketplace-contract-address: 0x0000000000000000000000000000000000000000
+    platform-private-key: ""
+    recovery-interval-ms: 60000
+    poll-timeout-seconds: 10
+  settlement:
+    mode: NORMAL
+    demo-duration-minutes: 5
+    no-data-policy: REJECT
+    scheduler:
+      enabled: false
+      cron: "0 5 0 1 * ?"
+  iot:
+    validation:
+      co2-min-ppm: 300.0
+      co2-max-ppm: 10000.0
+      max-co2-jump-ppm: 1000.0
+      clock-skew-tolerance-seconds: 60
+      max-age-seconds: 86400
+      min-interval-seconds: 5
+      max-interval-seconds: 300

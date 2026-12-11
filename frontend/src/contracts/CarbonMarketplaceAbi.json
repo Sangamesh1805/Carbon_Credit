@@ -1,0 +1,116 @@
+[
+  {
+    "type": "function",
+    "name": "createListing",
+    "inputs": [
+      { "name": "quantity", "type": "uint256", "internalType": "uint256" },
+      { "name": "pricePerCredit", "type": "uint256", "internalType": "uint256" },
+      { "name": "expiration", "type": "uint256", "internalType": "uint256" }
+    ],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "uint256" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "buy",
+    "inputs": [
+      { "name": "listingId", "type": "uint256", "internalType": "uint256" },
+      { "name": "quantity", "type": "uint256", "internalType": "uint256" }
+    ],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "type": "function",
+    "name": "cancelListing",
+    "inputs": [
+      { "name": "listingId", "type": "uint256", "internalType": "uint256" }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "expireListing",
+    "inputs": [
+      { "name": "listingId", "type": "uint256", "internalType": "uint256" }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "getListing",
+    "inputs": [
+      { "name": "listingId", "type": "uint256", "internalType": "uint256" }
+    ],
+    "outputs": [
+      {
+        "components": [
+          { "name": "listingId", "type": "uint256", "internalType": "uint256" },
+          { "name": "seller", "type": "address", "internalType": "address" },
+          { "name": "quantity", "type": "uint256", "internalType": "uint256" },
+          { "name": "remainingQuantity", "type": "uint256", "internalType": "uint256" },
+          { "name": "pricePerCredit", "type": "uint256", "internalType": "uint256" },
+          { "name": "expiration", "type": "uint256", "internalType": "uint256" },
+          { "name": "active", "type": "bool", "internalType": "bool" }
+        ],
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct CarbonMarketplace.Listing"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "totalListings",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "event",
+    "name": "ListingCreated",
+    "inputs": [
+      { "name": "listingId", "type": "uint256", "indexed": true, "internalType": "uint256" },
+      { "name": "seller", "type": "address", "indexed": true, "internalType": "address" },
+      { "name": "quantity", "type": "uint256", "indexed": false, "internalType": "uint256" },
+      { "name": "pricePerCredit", "type": "uint256", "indexed": false, "internalType": "uint256" },
+      { "name": "expiration", "type": "uint256", "indexed": false, "internalType": "uint256" }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ListingPurchased",
+    "inputs": [
+      { "name": "listingId", "type": "uint256", "indexed": true, "internalType": "uint256" },
+      { "name": "buyer", "type": "address", "indexed": true, "internalType": "address" },
+      { "name": "seller", "type": "address", "indexed": true, "internalType": "address" },
+      { "name": "quantity", "type": "uint256", "indexed": false, "internalType": "uint256" },
+      { "name": "totalPrice", "type": "uint256", "indexed": false, "internalType": "uint256" }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ListingCancelled",
+    "inputs": [
+      { "name": "listingId", "type": "uint256", "indexed": true, "internalType": "uint256" },
+      { "name": "seller", "type": "address", "indexed": true, "internalType": "address" },
+      { "name": "returnedQuantity", "type": "uint256", "indexed": false, "internalType": "uint256" }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ListingExpired",
+    "inputs": [
+      { "name": "listingId", "type": "uint256", "indexed": true, "internalType": "uint256" },
+      { "name": "seller", "type": "address", "indexed": true, "internalType": "address" },
+      { "name": "returnedQuantity", "type": "uint256", "indexed": false, "internalType": "uint256" }
+    ],
+    "anonymous": false
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "name": "carbon-credit-blockchain",
+  "version": "1.0.0",
+  "description": "Smart contracts for the Carbon Credit Trading Platform",
+  "private": true,
+  "scripts": {
+    "compile": "node node_modules/hardhat/internal/cli/bootstrap.js compile",
+    "test": "node node_modules/hardhat/internal/cli/bootstrap.js test",
+    "node": "node node_modules/hardhat/internal/cli/bootstrap.js node",
+    "deploy:local": "node node_modules/hardhat/internal/cli/bootstrap.js run scripts/deploy.js --network localhost",
+    "deploy:local:demo": "npm run deploy:local && npm run fund:greentech && npm run demo:seed",
+    "fund:greentech": "node node_modules/hardhat/internal/cli/bootstrap.js run scripts/fund-greentech.js --network localhost",
+    "demo:seed": "node demo-reset-seed.mjs",
+    "demo:reset": "node demo-reset-seed.mjs"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.0.2",
+    "dotenv": "^17.4.2",
+    "hardhat": "^2.22.0"
+  }
+}
